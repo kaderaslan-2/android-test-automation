@@ -42,6 +42,20 @@ public class TestReportBuilder {
         addStep(stepName, status, "");
     }
 
+    public void addAttachment(String attachmentName, String filePath) {
+        if (!steps.isEmpty()) {
+            Map<String, Object> lastStep = steps.get(steps.size() - 1);
+            if (!lastStep.containsKey("attachments")) {
+                lastStep.put("attachments", new ArrayList<>());
+            }
+            List<Map<String, String>> attachments = (List<Map<String, String>>) lastStep.get("attachments");
+            Map<String, String> attachment = new LinkedHashMap<>();
+            attachment.put("name", attachmentName);
+            attachment.put("path", filePath);
+            attachments.add(attachment);
+        }
+    }
+
     public void generateReport() {
         try {
             this.endTime = System.currentTimeMillis();
