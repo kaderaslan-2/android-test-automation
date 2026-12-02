@@ -1,0 +1,74 @@
+name: Android Test Automation
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  schedule:
+    - cron: '0 2 * * *'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup Java
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'temurin'
+        java-version: '11'
+
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v2
+      with:
+        api-levels: 31
+        emulator-build: 7425822
+        channel: canary
+
+    - name: Start Android Emulator
+      run: |
+        emulator -avd default -no-window -gpu off -memory 2048 &
+        adb wait-for-device
+        adb devices
+
+    - name: Install Appium
+      run: |
+        npm install -g appium
+        appium --port 4723 &
+        sleep 10
+
+    - name: Build with Maven
+      run: mvn clean compile
+
+    - name: Run Tests
+      run: mvn test
+      continue-on-error: true
+
+    - name: Generate Report
+      run: mvn allure:report
+      if: always()
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-results
+        path: |
+          reports/
+          target/allure-results/
+        retention-days: 30
+
+    - name: Comment on PR
+      if: github.event_name == 'pull_request' && always()
+      uses: actions/github-script@v6
+      with:
+        script: |
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: '✅ Test çalıştırıldı! Detaylar için Artifacts sekmesini kontrol edin.\n- 📊 Test Report\n- 🎥 Video Kayıtları\n- 📸 Screenshots'
+          })

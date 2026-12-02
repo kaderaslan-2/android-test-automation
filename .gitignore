@@ -1,0 +1,14 @@
+node_modules/
+target/
+.classpath
+.project
+.settings/
+*.class
+*.jar
+*.log
+.DS_Store
+.env
+.idea/
+*.iml
+reports/
+allure-results/
