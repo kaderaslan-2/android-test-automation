@@ -36,13 +36,22 @@ public class AppiumBase {
             UiAutomator2Options options = new UiAutomator2Options()
                     .setDeviceName("emulator-5554")
                     .setPlatformVersion("31")
+                    .setAppPackage("com.android.systemui")
+                    .setAppActivity(".Keyguard")
                     .setAutomationName("UiAutomator2")
                     .setNoReset(false)
-                    .setFullReset(false);
+                    .setFullReset(false)
+                    .setScreenRecordingOptions(
+                            new UiAutomator2Options.ScreenRecordingOptions()
+                                    .withVideoQuality("high")
+                                    .withVideoFps(30)
+                                    .withVideoCodec("mpeg4")
+                                    .withVideoSize("1280x720")
+                    );
 
             driver = new AndroidDriver(new URL("http://127.0.0.1:4723/wd/hub"), options);
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            logger.info("✓ Android Driver başlatıldı");
+            logger.info("✓ Android Driver başlatıldı - Device: emulator-5554");
         } catch (Exception e) {
             logger.error("✗ Driver başlatılırken hata: " + e.getMessage());
         }
