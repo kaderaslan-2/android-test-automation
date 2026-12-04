@@ -1,7 +1,6 @@
 package com.android.test.tests;
 
 import com.android.test.base.AppiumBase;
-import com.android.test.utils.ScreenRecordingUtil;
 import com.android.test.utils.TestReportBuilder;
 import com.android.test.utils.VisualRegressionUtil;
 import com.android.test.utils.VisualRegressionUtil.VisualRegressionResult;
