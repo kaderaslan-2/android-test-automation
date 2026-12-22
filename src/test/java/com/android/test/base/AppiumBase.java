@@ -44,7 +44,7 @@ public class AppiumBase {
                     .setNoReset(false)
                     .setFullReset(false);
 
-            driver = new AndroidDriver(new URL("http://127.0.0.1:4723/wd/hub"), options);
+            driver = new AndroidDriver(new URL("http://127.0.0.1:4723"), options);
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             logger.info("✓ Android Driver başlatıldı - Device: emulator-5554");
             logger.info("✓ Screenshot ve video kaydı aktif");
