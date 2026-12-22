@@ -24,7 +24,7 @@ import static org.junit.Assert.*;
 public class HotelReviewsByTravelerTypeMockTest {
     private static final Logger logger = LoggerFactory.getLogger(HotelReviewsByTravelerTypeMockTest.class);
     private TestReportBuilder report;
-    private static final boolean USE_REAL_EMULATOR = false; // Set true to run on real emulator
+    private static final boolean USE_REAL_EMULATOR = true; // Set true to run on real emulator
 
     @Before
     public void setUp() {
