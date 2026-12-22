@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -13,19 +14,32 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Base64;
+import java.util.Properties;
 
 public class AppiumBase {
     protected static AndroidDriver driver;
     private static final Logger logger = LoggerFactory.getLogger(AppiumBase.class);
     private static String recordingFile;
+    private static Properties config = new Properties();
+
+    static {
+        try {
+            config.load(new FileInputStream("src/test/resources/config.properties"));
+        } catch (Exception e) {
+            logger.error("✗ Config dosyası okunamadı: " + e.getMessage());
+        }
+    }
 
     public static void initializeDriver() {
         try {
+            String apkPath = config.getProperty("apk.path");
+            String deviceName = config.getProperty("device.name");
+            String platformVersion = config.getProperty("platform.version");
+
             UiAutomator2Options options = new UiAutomator2Options()
-                    .setDeviceName("emulator-5554")
-                    .setPlatformVersion("31")
-                    .setAppPackage("com.android.settings")
-                    .setAppActivity(".Settings")
+                    .setDeviceName(deviceName)
+                    .setPlatformVersion(platformVersion)
+                    .setApp(apkPath)
                     .setAutomationName("UiAutomator2")
                     .setNoReset(false)
                     .setFullReset(false);
